@@ -20,7 +20,7 @@ Changing font-size and line-height seem to change their places.
 ![The actual issue](http://i.imgur.com/Mf0qqHd.png)
 ![The fixed version](http://i.imgur.com/cOSDS7W.png)
 
-- [Litmus thread](https://litmus.com/community/discussions/4990-outlook-2016-1px-horizontal-lines-showing-up-in-the-body)
+- [Litmus thread](https://web.archive.org/web/20250824193222/https://litmus.com/community/discussions/4990-outlook-2016-1px-horizontal-lines-showing-up-in-the-body)
 - [Mosaico](https://mosaico.io/email-client-tricks/outlook-2016-weird-1px-horizontal-lines/)
 
 By default, Outlook will treat `line-height` value as a minimum, and often increase it to its liking. To disable this behavior, add `mso-line-height-rule: exactly;` and Outlook will start to treat `line-height` value as an exact value instead. One drawback is that this property can make Outlook crop images by the line height and show the bottom of the image. The solution is to revert `mso-line-height-rule` back to default value `at-least` on any elements where it's causing an issue.
@@ -51,7 +51,7 @@ After some extensive use, I can confirm that this solution reduces random line a
 
 The weird render of images in Outlook 2013/2016 - this gap appears on images that height are less than 19px. On the screen shot the arrows are the images, the first arrow is 20px height, and the second arrow is 17 px height. Outlook 2013 adding gap above for the second arrow.
 Long story short, use images no smaller than 20px height.
-Some reading on [Campaing Monitor](https://www.campaignmonitor.com/forums/topic/7945/gaps-between-images-in-outlook-2013-fix-causes-issues-in-other-places/) forum
+Some reading on [Campaing Monitor](https://web.archive.org/web/20141016012100/https://www.campaignmonitor.com/forums/topic/7945/gaps-between-images-in-outlook-2013-fix-causes-issues-in-other-places/) forum
 
 
 ### Text cut off when wrapping around image in Outlook 2013, 2016
@@ -61,13 +61,13 @@ It cuts off the left side of the text only in Outlook 2013 and 2016. Here is how
 The simple solution would be add alignment to parent table `align="left"`. This works well on my issue.
 Courtesy of [Chris Clemente](http://www.informz.com/blog/template-design/quick-tip-fixing-outlook-2013-wrap-padding/)
 
-The more sophisticated solution would be using `mso-table-rspace:Npt` property on style attribute, according to [Campaign Monitor blog post](https://www.campaignmonitor.com/forums/topic/7836/text-cut-off-when-wrapping-around-image-in-nested-table-outlook-2013/)
+The more sophisticated solution would be using `mso-table-rspace:Npt` property on style attribute, according to [Campaign Monitor blog post](https://web.archive.org/web/20170425000400/https://www.campaignmonitor.com/forums/topic/7836/text-cut-off-when-wrapping-around-image-in-nested-table-outlook-2013/)
 
 ### DPI Scaling in Outlook 2007-2013
 
-[Litmus thread] (https://litmus.com/community/discussions/151-mystery-solved-dpi-scaling-in-outlook-2007-2013)
+[Litmus thread](https://web.archive.org/web/20240723224418/https://litmus.com/community/discussions/151-mystery-solved-dpi-scaling-in-outlook-2007-2013)
 
-[Campaign Monitor thread] (https://www.campaignmonitor.com/forums/post/30195/#p30195)
+[Campaign Monitor thread](https://web.archive.org/web/20170315021527/https://www.campaignmonitor.com/forums/post/30195/)
 
 ### Outlook 2013 additional bullet point
 
@@ -83,7 +83,9 @@ Unordered list in Outlook 2013 shows additional bullet point, no problem in all 
 <span style="display:none;">&nbsp;</span>
 ```
 
-*Courtesy of [Peter Scher](https://www.campaignmonitor.com/forums/post/30101/#p30101)*
+*Courtesy of Peter Scher, on the Campaign Monitor forums (no longer online)*
+
+Still present in Outlook for Microsoft 365 (build 16.0.20625.20232, December 2026): an empty `<table>` straight after a list draws an extra empty bullet. [Test email and screenshot](https://emailens.dev/quirks#q-outlook-list-then-table).
 
 ### `cellspacing`
 All Outlook desktop versions (Windows versions) and Lotus8 ignoring cellspacing value on table tag. No point to use them, better use nested table to create some space between elements.
@@ -91,7 +93,7 @@ All Outlook desktop versions (Windows versions) and Lotus8 ignoring cellspacing 
 After some more testing it seems that this is Internet Explorer issue. AOL, Gmail and Outlook.com ignoring cellspacing value only on Internet Explorer browser, but not Yahoo Mail.
 
 ### The Outlook 2007-2013 page break issue
-The Word engine has a [document length limit of 22 inches](http://support.microsoft.com/kb/95109) or around 1800 pixels. When a document - an email, in this case - hits that length, Outlook inserts a page break to aid with document printing.
+The Word engine has a [document length limit of 22 inches](https://web.archive.org/web/20150310111505/http://support.microsoft.com:80/kb/95109) or around 1800 pixels. When a document - an email, in this case - hits that length, Outlook inserts a page break to aid with document printing.
 As one of the solutions would be divided container table to two tables and force Outlook to think that each table is a page.
 Tested on Windows7 - Outlook2010
 
@@ -148,4 +150,4 @@ Values include:
 | pattern | The image is used to create a pattern using the fill colors. |
 | frame | The image is stretched to fill the shape. |
 
-[Some examples](https://www.hteumeuleu.com/2021/background-properties-in-vml/)
+[Some examples](https://www.hteumeuleu.com/2021/background-properties-in-VML/)
